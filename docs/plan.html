@@ -5,22 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>상품 소개 웹사이트 기획서</title>
   <style>
-    body { font-family: sans-serif; line-height: 1.7; color: #222; background: #f5f6f7; margin: 0; }
-    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; background: #fff; }
-    h1 { margin-bottom: 4px; }
-    h2 { margin-top: 36px; padding-bottom: 6px; border-bottom: 2px solid #03a94d; font-size: 1.2rem; }
-    h3 { font-size: 1rem; margin-bottom: 4px; }
-    .sub { color: #666; margin-top: 0; }
-    table { width: 100%; border-collapse: collapse; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.7; color: #222; background: #f5f6f7; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; background: #fff; }
+    header { background: #f0f8f3; border-radius: 12px; padding: 24px 20px; }
+    .label { display: inline-block; background: #03a94d; color: #fff; font-size: .8rem; font-weight: bold; padding: 2px 12px; border-radius: 999px; }
+    h1 { font-size: 2rem; margin: 10px 0 4px; }
+    .intro { font-size: 1.05rem; margin: 0 0 14px; }
+    .sub { color: #666; font-size: .9rem; margin: 0; }
+    h2 { margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #03a94d; font-size: 1.2rem; }
+    h3 { font-size: 1rem; margin: 18px 0 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
     th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: #f0f8f3; white-space: nowrap; }
+    th { background: #f0f8f3; }
+    .num { width: 3em; text-align: center; color: #666; }
+    .key { width: 30%; font-weight: bold; }
+    .kind { width: 6.5em; text-align: center; }
+    .tag { display: inline-block; font-size: .78rem; font-weight: bold; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+    .must { background: #03a94d; color: #fff; }
+    .later { background: #fff3d6; color: #8a5a00; }
+    .none { background: #eceef0; color: #555; }
     .flow { background: #f0f8f3; padding: 12px 16px; border-radius: 8px; font-weight: bold; }
+    @media (max-width: 480px) {
+      main { padding: 16px 12px 40px; }
+      h1 { font-size: 1.6rem; }
+      table { font-size: .85rem; }
+      th, td { padding: 6px; }
+      .num { width: 2.4em; }
+      .kind { width: 6em; }
+    }
   </style>
 </head>
 <body>
 <main>
-  <h1>상품 소개 웹사이트 기획서</h1>
-  <p class="sub">작성자: 빅스타 · 작성일: 2026-12-23 · 사용하는 사람: 회사 내 담당자 (B2B)</p>
+  <header>
+    <span class="label">기획서</span>
+    <h1>살림몰</h1>
+    <p class="intro">거래처 담당자에게 우리 살림용품을 소개하고 질문에 답합니다.</p>
+    <p class="sub">상품 소개 웹사이트 기획서<br>작성자: 빅스타 · 작성일: 2026-12-23 · 사용하는 사람: 회사 내 담당자 (B2B)</p>
+  </header>
 
   <h2>1. 만드는 이유</h2>
   <p>기업 간 거래(B2B)용 상품 소개 사이트를 만듭니다. 회사 내 담당자가 구매를 원하는 다른 회사 담당자에게 상품을 설명할 때 참고합니다. 궁금한 점은 질문과 답변으로 남깁니다.</p>
@@ -33,69 +56,73 @@
 
   <h2>4. 화면 구성</h2>
   <h3>상품 목록</h3>
-  <ul>
-    <li>상품을 카드 형식으로 나열</li>
-    <li>카드 내용: 사진, 상품명, 가격, 한 줄 설명</li>
-    <li>화면이 좁으면 카드 수를 줄여서 표시</li>
-  </ul>
+  <table>
+    <tr><th class="num">번호</th><th>내용</th></tr>
+    <tr><td class="num">1</td><td>상품을 카드 형식으로 나열</td></tr>
+    <tr><td class="num">2</td><td>카드 내용: 사진, 상품명, 가격, 한 줄 설명</td></tr>
+    <tr><td class="num">3</td><td>화면이 좁으면 카드 수를 줄여서 표시</td></tr>
+    <tr><td class="num">4</td><td>첫인상: 상품이 많아 보이고, 대략적인 단가가 한눈에 들어오게</td></tr>
+    <tr><td class="num">5</td><td>상품 수와 분류: 우선 약 20개, 주방용품 · 생활가전으로 나눔</td></tr>
+  </table>
   <h3>상품 상세</h3>
-  <ul>
-    <li>큰 사진, 상품명, 가격, 자세한 설명</li>
-    <li>"목록으로" 버튼</li>
-    <li>질문과 답변 목록, 질문 입력칸</li>
-  </ul>
+  <table>
+    <tr><th class="num">번호</th><th>내용</th></tr>
+    <tr><td class="num">1</td><td>큰 사진, 상품명, 가격, 자세한 설명</td></tr>
+    <tr><td class="num">2</td><td>"목록으로" 버튼</td></tr>
+    <tr><td class="num">3</td><td>질문과 답변 목록, 질문 입력칸</td></tr>
+    <tr><td class="num">4</td><td>거래 문의: 담당자에게 전화나 이메일로 연락</td></tr>
+  </table>
   <h3>어드민(관리자) 페이지 · 추후 코딩</h3>
-  <ul>
-    <li>상품 등록, 수정</li>
-    <li>상품별 재고 관리</li>
-    <li>담당자만 들어갈 수 있게 로그인 필요</li>
-  </ul>
+  <table>
+    <tr><th class="num">번호</th><th>내용</th></tr>
+    <tr><td class="num">1</td><td>상품 등록, 수정</td></tr>
+    <tr><td class="num">2</td><td>상품별 재고 관리</td></tr>
+    <tr><td class="num">3</td><td>담당자만 들어갈 수 있게 로그인 필요</td></tr>
+  </table>
 
   <h2>5. 필요한 기능</h2>
   <table>
-    <tr><th>기능</th><th>설명</th><th>구분</th></tr>
-    <tr><td>상품 목록 보기</td><td>카드로 상품을 보여줌</td><td>필수</td></tr>
-    <tr><td>상세 보기</td><td>카드를 누르면 해당 상품 화면으로 이동</td><td>필수</td></tr>
-    <tr><td>목록으로 돌아가기</td><td>상세 화면에서 목록으로 이동</td><td>필수</td></tr>
-    <tr><td>질문 달기</td><td>이름과 질문 내용을 입력해 등록</td><td>필수</td></tr>
-    <tr><td>답변 달기</td><td>담당자가 질문 아래에 답변 등록</td><td>필수</td></tr>
-    <tr><td>회원가입</td><td>계정을 만들어 가입</td><td>추후 코딩</td></tr>
-    <tr><td>회원정보 수정</td><td>가입한 정보를 고침</td><td>추후 코딩</td></tr>
-    <tr><td>회원 탈퇴</td><td>계정을 삭제</td><td>추후 코딩</td></tr>
-    <tr><td>비밀댓글</td><td>작성자와 담당자만 볼 수 있는 질문과 답변</td><td>추후 코딩</td></tr>
-    <tr><td>재고 현황</td><td>해당 상품의 남은 수량을 보여줌</td><td>추후 코딩</td></tr>
-    <tr><td>상품 등록</td><td>어드민 페이지에서 새 상품을 올림</td><td>추후 코딩</td></tr>
-    <tr><td>상품 수정</td><td>어드민 페이지에서 상품 정보를 고침</td><td>추후 코딩</td></tr>
-    <tr><td>재고 관리</td><td>어드민 페이지에서 재고 수량을 바꿈</td><td>추후 코딩</td></tr>
+    <tr><th>기능</th><th>설명</th><th class="kind">구분</th></tr>
+    <tr><td>상품 목록 보기</td><td>카드로 상품을 보여줌</td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td>상세 보기</td><td>카드를 누르면 해당 상품 화면으로 이동</td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td>목록으로 돌아가기</td><td>상세 화면에서 목록으로 이동</td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td>질문 달기</td><td>이름과 질문 내용을 입력해 등록</td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td>답변 달기</td><td>담당자가 질문 아래에 답변 등록</td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td>회원가입</td><td>계정을 만들어 가입</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>회원정보 수정</td><td>가입한 정보를 고침</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>회원 탈퇴</td><td>계정을 삭제</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>비밀댓글</td><td>작성자와 담당자만 볼 수 있는 질문과 답변</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>재고 현황</td><td>해당 상품의 남은 수량을 보여줌</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>상품 등록</td><td>어드민 페이지에서 새 상품을 올림</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>상품 수정</td><td>어드민 페이지에서 상품 정보를 고침</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>재고 관리</td><td>어드민 페이지에서 재고 수량을 바꿈</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
   </table>
 
   <h2>6. 만드는 순서</h2>
-  <h3>1단계: 화면 만들기</h3>
-  <p>예시 상품 6개로 목록, 상세, 돌아가기를 만듭니다.</p>
-  <h3>2단계: 질문과 답변 연습</h3>
-  <p>질문과 답변을 내 브라우저에만 저장해 동작을 확인합니다. 다른 사람에게는 보이지 않습니다.</p>
-  <h3>3단계: 함께 쓰기</h3>
-  <p>모두가 같은 질문과 답변을 보도록 데이터 저장소(데이터베이스)를 연결하고, 인터넷에 올립니다.</p>
+  <table>
+    <tr><th class="key">단계</th><th>할 일</th></tr>
+    <tr><td class="key">1단계: 화면 만들기</td><td>예시 상품 6개로 목록, 상세, 돌아가기를 만듭니다.</td></tr>
+    <tr><td class="key">2단계: 질문과 답변 연습</td><td>질문과 답변을 내 브라우저에만 저장해 동작을 확인합니다. 다른 사람에게는 보이지 않습니다.</td></tr>
+    <tr><td class="key">3단계: 함께 쓰기</td><td>모두가 같은 질문과 답변을 보도록 데이터 저장소(데이터베이스)를 연결하고, 인터넷에 올립니다.</td></tr>
+  </table>
 
   <h2>7. 이번에는 넣지 않는 것</h2>
-  <h3>추후 코딩</h3>
-  <ul>
-    <li>회원: 회원가입, 회원정보 수정, 회원 탈퇴</li>
-    <li>질문과 답변: 비밀댓글</li>
-    <li>상품과 재고: 재고 현황, 상품 등록, 상품 수정, 재고 관리(어드민 페이지)</li>
-  </ul>
-  <h3>계획에 없음</h3>
-  <ul>
-    <li>장바구니, 결제, 주문</li>
-  </ul>
+  <table>
+    <tr><th class="kind">구분</th><th>내용</th></tr>
+    <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>회원: 회원가입, 회원정보 수정, 회원 탈퇴</td></tr>
+    <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>질문과 답변: 비밀댓글</td></tr>
+    <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>상품과 재고: 재고 현황, 상품 등록, 상품 수정, 재고 관리(어드민 페이지)</td></tr>
+    <tr><td class="kind"><span class="tag none">계획에 없음</span></td><td>장바구니, 결제, 주문</td></tr>
+  </table>
 
   <h2>8. 정해야 할 것</h2>
-  <ul>
-    <li>어떤 상품을 소개할지, 사진은 어떻게 준비할지</li>
-    <li>답변은 누가 달지, 담당자 확인은 어떻게 할지</li>
-    <li>사이트를 회사 안에서만 볼지, 누구나 보게 할지</li>
-    <li>사이트 이름 (후보: 살림몰, 살림톡, 도매찬)</li>
-  </ul>
+  <table>
+    <tr><th class="num">번호</th><th>내용</th></tr>
+    <tr><td class="num">1</td><td>어떤 상품을 소개할지, 사진은 어떻게 준비할지</td></tr>
+    <tr><td class="num">2</td><td>답변은 누가 달지, 담당자 확인은 어떻게 할지</td></tr>
+    <tr><td class="num">3</td><td>사이트를 회사 안에서만 볼지, 누구나 보게 할지</td></tr>
+    <tr><td class="num">4</td><td>사이트 이름 (후보: 살림몰, 살림톡, 도매찬)</td></tr>
+  </table>
 </main>
 </body>
 </html>
