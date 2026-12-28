@@ -70,6 +70,13 @@
 
   <h2>1. 만드는 이유</h2>
   <p>기업 간 거래(B2B)용 상품 소개 사이트를 만듭니다. 우리 회사 직원과 거래처 직원이 함께 봅니다. 직원이 상품을 설명할 때 참고하고, 거래처는 주방용품 · 생활가전의 도매가를 확인한 뒤 전화나 이메일로 문의합니다. 궁금한 점은 질문과 답변으로도 남깁니다.</p>
+  <p>이미 운영 중인 B2C 사이트(<a href="http://www.aviskorea.co.kr/">www.aviskorea.co.kr</a>)를 바탕으로, 거래처를 위한 B2B 사이트와 어드민 기능을 새로 만듭니다.</p>
+  <table>
+    <tr><th class="kind">구분</th><th>대상</th><th>하는 일</th></tr>
+    <tr><td class="kind">B2C 사이트 (기존)</td><td>일반 소비자</td><td>주방용품, 침구류, 청소용품, 가전 등 생활 상품 소개와 단가 안내, 판매</td></tr>
+    <tr><td class="kind">B2B 사이트 (새로)</td><td>우리 회사 직원과 거래처 직원</td><td><b>주문 수량, 박스 입수량, 박스 규격</b>과 도매가 확인, 전화 · 이메일 문의, 질문과 답변</td></tr>
+    <tr><td class="kind">어드민 (새로)</td><td>담당자</td><td>상품 등록 · 수정, 수량 · 단가 입력, 답변 달기</td></tr>
+  </table>
 
   <h2>2. 화면 흐름</h2>
   <div class="screens">
@@ -99,7 +106,7 @@
   <table>
     <tr><th class="num">번호</th><th>내용</th></tr>
     <tr><td class="num">1</td><td>상품을 카드 형식으로 나열</td></tr>
-    <tr><td class="num">2</td><td>카드 내용: 사진, 상품명, 도매가, 한 줄 설명</td></tr>
+    <tr><td class="num">2</td><td>카드 내용: 사진, 상품명, 도매가, 최소 주문 수량, 박스 입수량, 한 줄 설명</td></tr>
     <tr><td class="num">3</td><td>화면이 좁으면 카드 수를 줄여서 표시</td></tr>
     <tr><td class="num">4</td><td>첫인상: 상품이 많아 보이고, 대략적인 단가가 한눈에 들어오게</td></tr>
     <tr><td class="num">5</td><td>상품 수와 분류: 우선 약 20개, 주방용품 · 생활가전으로 나눔</td></tr>
@@ -113,8 +120,8 @@
     <tr><td class="num">2</td><td>"목록으로" 버튼</td></tr>
     <tr><td class="num">3</td><td>질문과 답변 목록, 질문 입력칸</td></tr>
     <tr><td class="num">4</td><td>거래 문의: 담당자에게 전화나 이메일로 연락</td></tr>
-    <tr><td class="num">5</td><td>규격 · 재질</td></tr>
-    <tr><td class="num">6</td><td>박스 입수량 (한 박스에 든 개수)</td></tr>
+    <tr><td class="num">5</td><td>제품 규격 · 재질</td></tr>
+    <tr><td class="num">6</td><td>박스 입수량 (한 박스에 든 개수), 박스 규격 (가로 × 세로 × 높이, 무게)</td></tr>
     <tr><td class="num">7</td><td>최소 주문 수량</td></tr>
     <tr><td class="num">8</td><td>남은 수량 (어드민에서 입력한 값)</td></tr>
   </table>
@@ -124,7 +131,7 @@
     <tr><td class="num">1</td><td>담당자만 들어갈 수 있게 로그인 (거래처용 공용 비밀번호와 따로)</td></tr>
     <tr><td class="num">2</td><td>상품 등록, 수정</td></tr>
     <tr><td class="num">3</td><td>질문에 답변 달기</td></tr>
-    <tr><td class="num">4</td><td>상품별 수량과 도매 단가 입력 → 상품 화면에 표시</td></tr>
+    <tr><td class="num">4</td><td>상품별 수량, 도매 단가, 박스 입수량, 박스 규격, 최소 주문 수량 입력 → 상품 화면에 표시</td></tr>
     <tr><td class="num">5</td><td>거래처별 단가 설정 (추후 코딩)</td></tr>
   </table>
 
@@ -147,7 +154,7 @@
     <tr><td>담당자 로그인</td><td>담당자만 어드민 페이지에 접속</td></tr>
     <tr><td>상품 등록</td><td>어드민 페이지에서 새 상품을 올림</td></tr>
     <tr><td>상품 수정</td><td>어드민 페이지에서 상품 정보를 고침</td></tr>
-    <tr><td>재고 관리</td><td>어드민 페이지에서 수량과 도매 단가를 입력하고 바꿈</td></tr>
+    <tr><td>재고 관리</td><td>어드민 페이지에서 수량, 도매 단가, 박스 정보를 입력하고 바꿈</td></tr>
     <tr><td class="area" rowspan="1">B2B · 어드민</td><td>거래처별 단가</td><td>거래처 계정마다 다른 단가를 보여줌</td><td class="kind" rowspan="1"><span class="tag later">추후 코딩</span></td></tr>
   </table>
 
@@ -176,7 +183,7 @@
     <tr><th class="num">번호</th><th>내용</th></tr>
     <tr><td class="num">1</td><td>답변을 달 담당자는 누구인지</td></tr>
     <tr><td class="num">2</td><td>문의받을 담당자의 전화번호와 이메일</td></tr>
-    <tr><td class="num">3</td><td>실제로 올릴 상품 약 20개의 이름, 도매가, 규격, 입수량, 최소 주문 수량</td></tr>
+    <tr><td class="num">3</td><td>실제로 올릴 상품 약 20개의 이름, 도매가, 제품 규격, 박스 규격, 입수량, 최소 주문 수량</td></tr>
   </table>
 
   <h2>8. 참고 사이트</h2>
