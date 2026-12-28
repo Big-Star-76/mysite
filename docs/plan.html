@@ -21,6 +21,9 @@
     .num { width: 3em; text-align: center; color: #666; }
     .key { width: 30%; font-weight: bold; }
     .kind { width: 6.5em; text-align: center; }
+    .area { width: 6.5em; font-weight: bold; }
+    .step { width: 6.5em; font-weight: bold; }
+    .note { background: #fafafa; color: #555; }
     .tag { display: inline-block; font-size: .78rem; font-weight: bold; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
     .must { background: #03a94d; color: #fff; }
     .later { background: #fff3d6; color: #8a5a00; }
@@ -51,6 +54,8 @@
       th, td { padding: 6px; }
       .num { width: 2.4em; }
       .kind { width: 6em; }
+      .area { width: 4.8em; }
+      .step { width: 5em; }
     }
   </style>
 </head>
@@ -111,6 +116,7 @@
     <tr><td class="num">5</td><td>규격 · 재질</td></tr>
     <tr><td class="num">6</td><td>박스 입수량 (한 박스에 든 개수)</td></tr>
     <tr><td class="num">7</td><td>최소 주문 수량</td></tr>
+    <tr><td class="num">8</td><td>남은 수량 (어드민에서 입력한 값)</td></tr>
   </table>
   <h3>어드민(관리자) 페이지 · 필수</h3>
   <table>
@@ -118,39 +124,42 @@
     <tr><td class="num">1</td><td>담당자만 들어갈 수 있게 로그인 (거래처용 공용 비밀번호와 따로)</td></tr>
     <tr><td class="num">2</td><td>상품 등록, 수정</td></tr>
     <tr><td class="num">3</td><td>질문에 답변 달기</td></tr>
-    <tr><td class="num">4</td><td>상품별 재고 관리 (추후 코딩)</td></tr>
+    <tr><td class="num">4</td><td>상품별 수량과 도매 단가 입력 → 상품 화면에 표시</td></tr>
     <tr><td class="num">5</td><td>거래처별 단가 설정 (추후 코딩)</td></tr>
   </table>
 
   <h2>4. 필요한 기능</h2>
   <table>
-    <tr><th>기능</th><th>설명</th><th class="kind">구분</th></tr>
-    <tr><td>상품 목록 보기</td><td>카드로 상품을 보여줌</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>상세 보기</td><td>카드를 누르면 해당 상품 화면으로 이동</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>목록으로 돌아가기</td><td>상세 화면에서 목록으로 이동</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>질문 달기</td><td>이름과 질문 내용을 입력해 등록</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>답변 달기</td><td>담당자가 질문 아래에 답변 등록</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>분류 보기</td><td>주방용품 · 생활가전으로 나눠 보기</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>전화 · 이메일 문의</td><td>상세 화면에서 담당자에게 연락</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>공용 비밀번호</td><td>비밀번호를 아는 직원과 거래처만 접속 (3단계)</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>회원가입</td><td>계정을 만들어 가입</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>회원정보 수정</td><td>가입한 정보를 고침</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>회원 탈퇴</td><td>계정을 삭제</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>비밀댓글</td><td>작성자와 담당자만 볼 수 있는 질문과 답변</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>재고 현황</td><td>해당 상품의 남은 수량을 보여줌</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>담당자 로그인</td><td>담당자만 어드민 페이지에 접속</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>상품 등록</td><td>어드민 페이지에서 새 상품을 올림</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>상품 수정</td><td>어드민 페이지에서 상품 정보를 고침</td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td>재고 관리</td><td>어드민 페이지에서 재고 수량을 바꿈</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
-    <tr><td>거래처별 단가</td><td>거래처 계정마다 다른 단가를 보여줌</td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><th class="area">화면</th><th>기능</th><th>설명</th><th class="kind">구분</th></tr>
+    <tr><td class="area" rowspan="12">B2B 사이트</td><td>상품 목록 보기</td><td>카드로 상품을 보여줌</td><td class="kind" rowspan="8"><span class="tag must">필수</span></td></tr>
+    <tr><td>상세 보기</td><td>카드를 누르면 해당 상품 화면으로 이동</td></tr>
+    <tr><td>목록으로 돌아가기</td><td>상세 화면에서 목록으로 이동</td></tr>
+    <tr><td>질문 달기</td><td>이름과 질문 내용을 입력해 등록</td></tr>
+    <tr><td>분류 보기</td><td>주방용품 · 생활가전으로 나눠 보기</td></tr>
+    <tr><td>전화 · 이메일 문의</td><td>상세 화면에서 담당자에게 연락</td></tr>
+    <tr><td>공용 비밀번호</td><td>비밀번호를 아는 직원과 거래처만 접속 (3단계)</td></tr>
+    <tr><td>재고 현황</td><td>해당 상품의 남은 수량을 보여줌</td></tr>
+    <tr><td>회원가입</td><td>계정을 만들어 가입</td><td class="kind" rowspan="4"><span class="tag later">추후 코딩</span></td></tr>
+    <tr><td>회원정보 수정</td><td>가입한 정보를 고침</td></tr>
+    <tr><td>회원 탈퇴</td><td>계정을 삭제</td></tr>
+    <tr><td>비밀댓글</td><td>작성자와 담당자만 볼 수 있는 질문과 답변</td></tr>
+    <tr><td class="area" rowspan="5">어드민</td><td>답변 달기</td><td>담당자가 질문 아래에 답변 등록</td><td class="kind" rowspan="5"><span class="tag must">필수</span></td></tr>
+    <tr><td>담당자 로그인</td><td>담당자만 어드민 페이지에 접속</td></tr>
+    <tr><td>상품 등록</td><td>어드민 페이지에서 새 상품을 올림</td></tr>
+    <tr><td>상품 수정</td><td>어드민 페이지에서 상품 정보를 고침</td></tr>
+    <tr><td>재고 관리</td><td>어드민 페이지에서 수량과 도매 단가를 입력하고 바꿈</td></tr>
+    <tr><td class="area" rowspan="1">B2B · 어드민</td><td>거래처별 단가</td><td>거래처 계정마다 다른 단가를 보여줌</td><td class="kind" rowspan="1"><span class="tag later">추후 코딩</span></td></tr>
   </table>
 
   <h2>5. 만드는 순서</h2>
   <table>
-    <tr><th class="key">단계</th><th>할 일</th></tr>
-    <tr><td class="key">1단계: 화면 만들기</td><td>예시 상품 6개와 임시 그림으로 목록, 분류 버튼, 상세, 돌아가기를 만듭니다.</td></tr>
-    <tr><td class="key">2단계: 질문과 답변 연습</td><td>질문과 답변을 내 브라우저에만 저장해 동작을 확인합니다. 다른 사람에게는 보이지 않습니다.</td></tr>
-    <tr><td class="key">3단계: 함께 쓰기</td><td>모두가 같은 질문과 답변을 보도록 데이터 저장소(데이터베이스)를 연결하고, 인터넷에 올립니다. 올릴 때 공용 비밀번호를 걸고, 비밀번호는 서버에서 확인합니다. 어드민 페이지(담당자 로그인, 상품 등록 · 수정, 답변 달기)도 이때 만듭니다.</td></tr>
+    <tr><th class="step">단계</th><th>B2B 사이트</th><th>어드민</th></tr>
+    <tr><td class="step" rowspan="2">1단계: 화면 만들기</td><td>예시 상품 6개와 임시 그림으로 목록, 분류 버튼, 상세, 돌아가기, 전화 · 이메일 문의 버튼을 만듭니다.</td><td>담당자 로그인, 상품 등록 · 수정, 수량 · 단가 입력, 답변 달기 화면의 모양만 만듭니다.</td></tr>
+    <tr><td class="note" colspan="2">상품을 찾고 도매가를 확인하기 편한지 봅니다.</td></tr>
+    <tr><td class="step" rowspan="2">2단계: 동작 연습</td><td>질문을 남기고, 어드민에서 바꾼 상품 정보 · 수량 · 단가 · 답변이 보이게 합니다.</td><td>상품 등록 · 수정, 수량 · 단가 입력, 답변 달기가 동작하게 합니다.</td></tr>
+    <tr><td class="note" colspan="2">내 브라우저에만 저장해 확인합니다. 다른 사람에게는 보이지 않습니다.</td></tr>
+    <tr><td class="step" rowspan="2">3단계: 함께 쓰기 (고민중)</td><td>모두가 같은 상품 정보와 질문 · 답변을 봅니다. 공용 비밀번호를 겁니다.</td><td>담당자 로그인을 붙여 담당자만 들어오게 합니다.</td></tr>
+    <tr><td class="note" colspan="2">데이터 저장소(데이터베이스)를 연결하고 인터넷에 올립니다. 비밀번호와 로그인은 서버에서 확인합니다.</td></tr>
   </table>
 
   <h2>6. 이번에는 넣지 않는 것</h2>
@@ -158,7 +167,6 @@
     <tr><th class="kind">구분</th><th>내용</th></tr>
     <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>회원: 회원가입, 회원정보 수정, 회원 탈퇴</td></tr>
     <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>질문과 답변: 비밀댓글</td></tr>
-    <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>상품과 재고: 재고 현황, 재고 관리</td></tr>
     <tr><td class="kind"><span class="tag later">추후 코딩</span></td><td>단가: 거래처별 단가</td></tr>
     <tr><td class="kind"><span class="tag none">계획에 없음</span></td><td>장바구니, 결제, 주문</td></tr>
   </table>
