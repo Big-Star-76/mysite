@@ -160,7 +160,7 @@
     <tr><th class="area">화면</th><th>기능</th><th class="kind">구분</th></tr>
     <tr><td class="area" rowspan="5">B2B 사이트</td><td><b>상품 보기</b><ul class="subs"><li>상품 목록 보기: 노출 중인 상품을 카드로 보여줌</li><li>상세 보기: 카드를 누르면 해당 상품 화면으로 이동</li><li>목록으로 돌아가기: 상세 화면에서 목록으로 이동</li><li>분류 보기: 주방용품 · 생활가전으로 나눠 보기</li><li>재고 현황: 해당 상품의 남은 수량을 보여줌</li></ul></td><td class="kind"><span class="tag must">필수</span></td></tr>
     <tr><td><b>문의와 질문</b><ul class="subs"><li>질문 달기: 질문 내용을 입력해 등록</li><li>전화 · 이메일 문의: 상세 화면에서 담당자에게 연락</li></ul></td><td class="kind"><span class="tag must">필수</span></td></tr>
-    <tr><td><b>거래처 로그인과 개인화</b><ul class="subs"><li>거래처 로그인: 거래처 계정으로 접속 (Clerk, 가안)</li><li>내 페이지 (개인화): 인사 문구, 최근 본 상품, 관심 상품, 내 질문</li><li>어드민 링크: 담당자 로그인 화면으로 이동</li></ul></td><td class="kind"><span class="tag must">필수</span></td></tr>
+    <tr><td><b>거래처 로그인과 개인화</b><ul class="subs"><li>거래처 로그인: 거래처 계정으로 접속 (Clerk 가안, 후보: MyIAM)</li><li>내 페이지 (개인화): 인사 문구, 최근 본 상품, 관심 상품, 내 질문</li><li>어드민 링크: 담당자 로그인 화면으로 이동</li></ul></td><td class="kind"><span class="tag must">필수</span></td></tr>
     <tr><td><b>회원 관리</b><ul class="subs"><li>회원가입: 거래처가 직접 가입 신청</li><li>회원정보 수정: 가입한 정보를 고침</li><li>회원 탈퇴: 계정을 삭제</li></ul></td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
     <tr><td><b>비공개 질문</b><ul class="subs"><li>비밀댓글: 작성자와 담당자만 볼 수 있는 질문과 답변</li></ul></td><td class="kind"><span class="tag later">추후 코딩</span></td></tr>
     <tr><td class="area" rowspan="5">어드민</td><td><b>계정 관리</b><ul class="subs"><li>담당자 로그인: 담당자만 어드민 페이지에 접속</li><li>거래처 계정 관리: 계정 만들기, 수정, 사용 중지</li></ul></td><td class="kind"><span class="tag must">필수</span></td></tr>
@@ -211,6 +211,7 @@
   <table>
     <tr><th class="key">서비스</th><th>맡는 일</th></tr>
     <tr><td class="key">Clerk (가안)</td><td>로그인 기능. 담당자와 거래처의 권한을 나눕니다.</td></tr>
+      <tr><td class="key">MyIAM (후보)</td><td>Clerk 대신 검토하는 로그인 서비스. 카카오 · 네이버 로그인을 기본 지원합니다. 담당자의 거래처 계정 수정 · 사용 중지가 되는지 확인이 필요합니다.</td></tr>
     <tr><td class="key">Neon</td><td>데이터베이스. 위 5-2의 내용을 저장합니다.</td></tr>
     <tr><td class="key">파일 저장소 (미정)</td><td>상품 사진 파일을 저장합니다. DB에는 주소만 둡니다.</td></tr>
   </table>
@@ -224,7 +225,7 @@
     <tr><td class="step" rowspan="2">2단계: 동작 연습</td><td>질문을 남기고, 어드민에서 바꾼 상품 정보 · 수량 · 단가 · 답변이 보이게 합니다.</td><td>거래처 계정, 상품 등록 · 수정 · 삭제, 노출, 거래처별 · 창고별 단가, 답변 달기가 동작하게 합니다. 예시 계정으로 로그인을 연습합니다.</td></tr>
     <tr><td class="note" colspan="2">내 브라우저에만 저장해 확인합니다. 다른 사람에게는 보이지 않습니다.</td></tr>
     <tr><td class="step" rowspan="2">3단계: 함께 쓰기 (고민중)</td><td>거래처마다 로그인해 자기 내 페이지를 봅니다.</td><td>담당자 로그인을 붙이고, 저장한 내용과 변경 이력을 DB에 남겨 가격 추이를 봅니다.</td></tr>
-    <tr><td class="note" colspan="2">Neon 데이터베이스와 Clerk 로그인(가안)을 연결하고 인터넷에 올립니다. 로그인은 서버에서 확인합니다.</td></tr>
+    <tr><td class="note" colspan="2">Neon 데이터베이스와 Clerk 로그인(가안, 후보: MyIAM)을 연결하고 인터넷에 올립니다. 로그인은 서버에서 확인합니다.</td></tr>
   </table>
 
   <h2>7. 이번에는 넣지 않는 것</h2>
