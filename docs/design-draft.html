@@ -111,13 +111,91 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{b
 }
 .fn{table-layout:fixed;width:100%}.fn th:first-child,.fn td:first-child{width:22%}.fn th:last-child,.fn td:last-child{width:64px;text-align:center}.fn ul{margin:0;padding-left:18px}.fn td{word-break:keep-all;overflow-wrap:anywhere}
 .fk{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap}.k0{background:#E5F1EB;color:#1F6B4A}.k2{background:#EDEFF1;color:#6B7178}.k3{background:#FDECEC;color:#C62828}.k4{background:#E6EDF8;color:#1E4FA3}
+/* 트렌드 디자인 샘플 (B2B 미리보기 전용, data-t 가 없으면 원래 모습) */
+.trends{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px}.trends b{margin-right:4px}
+.trends button{font:inherit;cursor:pointer;border:1px solid #1F6B4A;background:#fff;color:#1F6B4A;border-radius:8px;padding:5px 12px}.trends button[aria-pressed="true"]{background:#1F6B4A;color:#fff}
+/* 공통: 바탕·카드·글자·강조색만 바꿔 끼움 */
+.view[data-t] .bm{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.view[data-t] .bm-top,.view[data-t] .bm .bm-card,.view[data-t] .bm-detail,.view[data-t] .bm-info,.view[data-t] .bm-table,.view[data-t] .bm-table td{background:var(--card);color:var(--ink);border-color:var(--line)}
+.view[data-t] .bm-table th,.view[data-t] .bm-detail th,.view[data-t] .bm-sum,.view[data-t] .bm-search,.view[data-t] .bm-empty{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.view[data-t] .bm-detail td,.view[data-t] .bm-detail table{background:var(--card);border-color:var(--line)}
+.view[data-t] .bm-table tr.sel td{background:var(--soft)}
+.view[data-t] .bm-logo em,.view[data-t] .bm-price,.view[data-t] .bn-text i{color:var(--ac)}
+.view[data-t] .bm-card small,.view[data-t] .bm-guide,.view[data-t] .bm-link,.view[data-t] .bm-user{color:var(--sub)}
+.view[data-t] .bm .bm-card.sel,.view[data-t] .bm-table tr.sel{border-color:var(--ac)}
+.view[data-t] .bm .bn-go,.view[data-t] .bm-views button[aria-pressed="true"],.view[data-t] .bm-cats button[aria-pressed="true"],.view[data-t] .bm-acts span.main{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.view[data-t] .bm-views,.view[data-t] .bm-acts span,.view[data-t] .bm .bm-more{border-color:var(--ac)}
+.view[data-t] .bm-views button,.view[data-t] .bm-cats button,.view[data-t] .bm-acts span,.view[data-t] .bm .bm-more{background:var(--card);color:var(--ink)}
+.view[data-t] .bm-cats button{border-color:var(--line)}
+.view[data-t] .bn-slide{background:var(--soft)!important;color:var(--ink)}.view[data-t] .bn-text small{color:var(--sub)}
+/* 베이스 */
+.view[data-t="base"]{--bg:#fff;--card:#fff;--ink:#222;--sub:#666;--line:#ddd;--soft:#f5f5f5;--ac:#2d5be3;--on:#fff}
+.view[data-t="base"] .bm,.view[data-t="base"] .bm .bm-card,.view[data-t="base"] .bn{border-radius:6px}.view[data-t="base"] .bm .bm-card{border:1px solid #ddd}
+/* 3D */
+.view[data-t="3d"]{--bg:#152344;--card:#243561;--ink:#eaf0ff;--sub:#a9b9e0;--line:#44598f;--soft:#1d2a4f;--ac:#7aa2ff;--on:#0f1a33}
+.view[data-t="3d"] .bm-grid{perspective:1000px}.view[data-t="3d"] .bm .bm-card{box-shadow:0 18px 30px rgba(0,0,0,.4);transition:transform .2s}.view[data-t="3d"] .bm .bm-card:hover{transform:rotateX(8deg) rotateY(-8deg) translateY(-6px)}
+/* 벤토 */
+.view[data-t="bento"]{--bg:#eceef2;--card:#fff;--ink:#161513;--sub:#6b675f;--line:#eceef2;--soft:#dfe6ff;--ac:#1d2b64;--on:#fff}
+.view[data-t="bento"] .bm .bm-card,.view[data-t="bento"] .bn,.view[data-t="bento"] .bm-top{border-radius:22px}.view[data-t="bento"] .bm-top{margin:10px 10px 0}
+.view[data-t="bento"] .bm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.view[data-t="bento"] .bm .bm-card:first-child{grid-column:span 2;grid-row:span 2;background:#dfe6ff}
+/* 큰 글씨 */
+.view[data-t="bigtype"]{--bg:#f4f1ea;--card:#f4f1ea;--ink:#111;--sub:#444;--line:#111;--soft:#ece7db;--ac:#ff4d00;--on:#fff}
+.view[data-t="bigtype"] .bm,.view[data-t="bigtype"] .bn,.view[data-t="bigtype"] .bm .bm-card,.view[data-t="bigtype"] .bm .bm-card img{border-radius:0}.view[data-t="bigtype"] .bm .bm-card{border:0;border-top:3px solid #111}
+.view[data-t="bigtype"] .bm-card b{font-size:22px;font-weight:900}.view[data-t="bigtype"] .bn-text h3{font-size:min(46px,8cqw);font-weight:900;letter-spacing:-.05em}.view[data-t="bigtype"] .bm-logo{font-size:24px;font-weight:900}
+/* 브루탈 */
+.view[data-t="brutal"]{--bg:#fff6d6;--card:#fff;--ink:#000;--sub:#000;--line:#000;--soft:#ffdd00;--ac:#1747ff;--on:#fff}
+.view[data-t="brutal"] .bm,.view[data-t="brutal"] .bn,.view[data-t="brutal"] .bm .bm-card,.view[data-t="brutal"] .bm .bm-card img,.view[data-t="brutal"] .bm button{border-radius:0}
+.view[data-t="brutal"] .bm,.view[data-t="brutal"] .bn,.view[data-t="brutal"] .bm .bm-card{border:3px solid #000}.view[data-t="brutal"] .bm .bm-card{box-shadow:6px 6px 0 #000}.view[data-t="brutal"] .bm-top{background:#ffdd00;border-bottom:3px solid #000}
+/* 다크 그레인 */
+.view[data-t="dark"]{--bg:#111012;--card:#19171b;--ink:#e8e4dc;--sub:#a39d93;--line:#34313a;--soft:#2a2620;--ac:#e9b872;--on:#16130f}
+.view[data-t="dark"] .bn-text h3{font-family:'Nanum Myeongjo','AppleMyungjo',serif}
+/* 손그림 */
+.view[data-t="doodle"]{--bg:#fffdf7;--card:#fff;--ink:#2b2b2b;--sub:#666;--line:#2b2b2b;--soft:#fff3a6;--ac:#d9442a;--on:#fff}
+.view[data-t="doodle"] .bm{background-image:radial-gradient(#e6dfcd 1px,transparent 1px);background-size:22px 22px}.view[data-t="doodle"] .bm-logo,.view[data-t="doodle"] .bn-text h3,.view[data-t="doodle"] .bm-card b{font-family:'Nanum Pen Script','Gaegu','Comic Sans MS',cursive}.view[data-t="doodle"] .bm-card b{font-size:17px}
+.view[data-t="doodle"] .bm .bm-card{border:2px solid #2b2b2b;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff3a6;transform:rotate(-1.5deg)}.view[data-t="doodle"] .bm .bm-card:nth-child(even){background:#ffd6d6;transform:rotate(1.5deg)}
+/* 글래스 */
+.view[data-t="glass"]{--bg:#2b1e6b;--card:rgba(255,255,255,.14);--ink:#fff;--sub:rgba(255,255,255,.82);--line:rgba(255,255,255,.35);--soft:rgba(255,255,255,.12);--ac:#fff;--on:#2b1e6b}
+.view[data-t="glass"] .bm{background:radial-gradient(circle at 10% 15%,#ff6ec4,transparent 35%),radial-gradient(circle at 90% 30%,#22d3ee,transparent 38%),radial-gradient(circle at 40% 90%,#8b5cf6,transparent 45%),#2b1e6b}
+.view[data-t="glass"] .bm .bm-card,.view[data-t="glass"] .bm-top{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.view[data-t="glass"] .bm .bm-card{border:1px solid var(--line);border-radius:18px}
+.view[data-t="glass"] .bm.bm-panel .bm-detail,.view[data-t="glass"] .bm.bm-panel .bm-info{border:1px solid var(--line)}
+/* 그라데이션 */
+.view[data-t="gradient"]{--bg:#fbf9ff;--card:#fff;--ink:#1c1240;--sub:#66608a;--line:#e6dcff;--soft:#f1e8ff;--ac:#7b2ff7;--on:#fff}
+.view[data-t="gradient"] .bm-top{background:linear-gradient(90deg,#ff2d75,#ff8a00);color:#fff}.view[data-t="gradient"] .bm-top em,.view[data-t="gradient"] .bm-top .bm-link,.view[data-t="gradient"] .bm-top .bm-user{color:#fff}
+.view[data-t="gradient"] .bn-slide{background:linear-gradient(125deg,#ff2d75,#7b2ff7 50%,#00c6ff)!important;color:#fff}.view[data-t="gradient"] .bn-text small,.view[data-t="gradient"] .bn-text i{color:#fff}.view[data-t="gradient"] .bm .bn-go{background:#fff;color:#7b2ff7}
+.view[data-t="gradient"] .bm .bm-card{border:3px solid transparent;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff2d75,#7b2ff7,#00c6ff) border-box}
+/* 마이크로 */
+.view[data-t="micro"]{--bg:#f7f8fc;--card:#fff;--ink:#222;--sub:#667;--line:#e4e7f2;--soft:#eef1fb;--ac:#2d5be3;--on:#fff}
+.view[data-t="micro"] .bm button{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}.view[data-t="micro"] .bm button:hover{transform:scale(1.06);box-shadow:0 12px 24px rgba(45,91,227,.25)}.view[data-t="micro"] .bm button:active{transform:scale(.94)}
+/* 미니멀 */
+.view[data-t="minimal"]{--bg:#fcfcfb;--card:#fcfcfb;--ink:#1a1a1a;--sub:#999;--line:#ececea;--soft:#f3f3f1;--ac:#1a1a1a;--on:#fff}
+.view[data-t="minimal"] .bm,.view[data-t="minimal"] .bn,.view[data-t="minimal"] .bm .bm-card,.view[data-t="minimal"] .bm .bm-card img,.view[data-t="minimal"] .bm button{border-radius:0}
+.view[data-t="minimal"] .bm-grid{gap:28px 20px}.view[data-t="minimal"] .bm .bm-card{border:0;padding:0}.view[data-t="minimal"] .bm .bm-card.sel{border-bottom:2px solid #1a1a1a}.view[data-t="minimal"] .bn-text h3,.view[data-t="minimal"] .bm-price{font-weight:300}
+/* 모바일 퍼스트: 큰 버튼 */
+.view[data-t="mobile"]{--bg:#eef0f3;--card:#fff;--ink:#222;--sub:#666;--line:#e3e6ec;--soft:#eef2ff;--ac:#2d5be3;--on:#fff}
+.view[data-t="mobile"] .bm button{min-height:44px;border-radius:12px}.view[data-t="mobile"] .bm .bm-card{border-radius:16px;font-size:16px}
+/* 유기적 */
+.view[data-t="organic"]{--bg:#fbf7f0;--card:#fff;--ink:#33402f;--sub:#6d7a68;--line:#dcead2;--soft:#dcead2;--ac:#4f7d5c;--on:#fff}
+.view[data-t="organic"] .bn{border-radius:48px 90px 56px 80px}.view[data-t="organic"] .bm .bm-card{border-radius:36px 64px 40px 56px;padding:14px;box-shadow:0 14px 30px rgba(80,100,70,.14)}.view[data-t="organic"] .bm .bm-card:nth-child(even){border-radius:64px 36px 56px 40px}
+.view[data-t="organic"] .bm-card img{border-radius:42% 58% 45% 55%/50% 45% 55% 50%}.view[data-t="organic"] .bm button:not(.bm-card){border-radius:60% 40% 55% 45%/55% 60% 40% 45%}
+/* 개인화: 거래처 인사와 첫 상품 강조 */
+.view[data-t="personal"]{--bg:#f7f8fc;--card:#fff;--ink:#222;--sub:#666;--line:#e1e5f0;--soft:#eef2ff;--ac:#2d5be3;--on:#fff}
+.view[data-t="personal"] .bm-hello{background:var(--ac)}.view[data-t="personal"] .bm .bm-card:first-child{border:2px solid var(--ac);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+/* 스크롤: 내려오며 차례로 나타남 */
+.view[data-t="scroll"]{--bg:#0e1116;--card:#151a21;--ink:#f2f2f2;--sub:#a4aeba;--line:#2b3440;--soft:#1f2a36;--ac:#5ee0b0;--on:#08110d}
+.view[data-t="scroll"] .bm .bm-card{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.view[data-t="scroll"] .bm .bm-card.in{opacity:1;transform:none}
+/* 휴대폰 폭에서는 벤토를 2열로 */
+@container view (max-width:860px){.view[data-t="bento"] .bm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container view (max-width:520px){.view[data-t="bento"] .bm-grid,.view[data-t="mobile"] .bm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 협의 단가 / 협의 필요 */
+.bm-price small{font-size:12px;font-weight:700}.bm-price.wait,.view[data-t] .bm-price.wait{color:#6B7178}.view[data-t] .bm-price.wait{color:var(--sub)}
+.bm-wait{display:inline-block;font-size:12px;font-weight:700;white-space:nowrap;color:#8A5A00;background:#FFF0C2;border-radius:6px;padding:1px 7px}
 </style></head><body><main>
 <h1>아비스인터내셔널 B2B 디자인 가안</h1>
 <p class="small">작성일 2026-12-29 · 아직 정하기 전의 제안입니다.</p>
 <nav class="toc"><a href="#common"><b>공통</b> 1 원하는 디자인 · 2 컬러 · 3 컬러 가이드 · 4 글자 크기</a><a href="#b2b"><b>B2B 사이트</b> 5 참고 사이트 · 6 End-Image</a><a href="#admin"><b>어드민</b> 7 참고 사이트 · 8 End-Image</a><a href="#func"><b>기능 정리</b> 9 전체 기능</a></nav>
 <div class="part" id="common"><b>공통</b><span>B2B와 어드민이 함께 쓰는 방향과 규칙</span></div>
 <h2>1. 원하는 디자인</h2>
-<div class="box"><p>디자인 단어: <b>깔끔한 · 믿음직한 · 한눈에</b></p><p>상품 목록: <b>모아 보기(기본)</b>와 표로 보기를 오른쪽 위 버튼으로 전환. 거래처 MD는 엑셀 자료에 익숙해 표도 제공</p><p>로그인 전: <b>B2C 판매가</b> 표시 · 로그인 후: 거래처별 단가 표시</p><table><tr><th>구분</th><th>B2B 사이트 (거래처)</th><th>어드민 (담당자)</th></tr><tr><td>목적</td><td>상품과 단가를 빨리 확인</td><td>많은 상품을 빠르게 관리</td></tr><tr><td>배치</td><td>첫 화면은 벤토, 목록은 같은 크기 카드</td><td>왼쪽 메뉴와 표 중심</td></tr><tr><td>분위기</td><td>큰 사진, 넉넉한 여백</td><td>장식 없이 촘촘하게</td></tr><tr><td>휴대폰</td><td>1~2열 카드</td><td>표는 중요한 열만</td></tr></table></div>
+<div class="box"><p>디자인 단어: <b>깔끔한 · 믿음직한 · 한눈에</b></p><p>상품 목록: <b>모아 보기(기본)</b>와 표로 보기를 오른쪽 위 버튼으로 전환. 거래처 MD는 엑셀 자료에 익숙해 표도 제공</p><p>로그인 전: <b>B2C 판매가</b> 표시 · 로그인 후: 협의 전에는 <b>기준 단가 + 협의 필요</b>, 협의 후에는 <b>협의 단가</b> 표시</p><table><tr><th>구분</th><th>B2B 사이트 (거래처)</th><th>어드민 (담당자)</th></tr><tr><td>목적</td><td>상품과 단가를 빨리 확인</td><td>많은 상품을 빠르게 관리</td></tr><tr><td>배치</td><td>첫 화면은 벤토, 목록은 같은 크기 카드</td><td>왼쪽 메뉴와 표 중심</td></tr><tr><td>분위기</td><td>큰 사진, 넉넉한 여백</td><td>장식 없이 촘촘하게</td></tr><tr><td>휴대폰</td><td>1~2열 카드</td><td>표는 중요한 열만</td></tr></table></div>
 <aside class="why"><b>이렇게 한 이유</b><ul><li><b>디자인 단어:</b> 거래처는 구경보다 단가와 수량 확인이 목적이라 "깔끔한 · 믿음직한 · 한눈에"로 잡았습니다. 원하는 첫인상은 "상품이 많아 보이고, 대략적인 단가가 한눈에 들어오게"였습니다. (단어는 Claude 제안)</li><li><b>B2B와 어드민을 다르게:</b> 거래처는 상품을 고르는 사람, 담당자는 많은 상품을 관리하는 사람이라 화면의 목적이 다릅니다. B2B는 사진 중심, 어드민은 표 중심입니다.</li><li><b>모아 보기가 기본, 표는 전환:</b> 지금 거래처에는 엑셀로 보내고, 거래처 MD는 제안업체 자료를 엑셀로 받아 표에 익숙합니다. 하지만 다른 사람들도 보기 때문에 사진이 보이는 모아 보기를 기본으로 했습니다.</li><li><b>로그인 전에는 B2C 판매가:</b> 상품은 누구나 볼 수 있게 소개하되, 거래처 전용 단가는 로그인한 거래처에게만 보여주기 위해서입니다.</li></ul></aside>
 <h2>2. 컬러 (확정: 초록 + 파랑)</h2>
 <p class="small">버튼과 가격은 초록 하나로 통일하고, 파랑은 분류를 구별할 때만 씁니다.</p>
@@ -138,6 +216,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{b
 <p class="small">거래처가 보는 화면입니다. 위의 "로그인 전 / 후", 분류, "모아 보기 / 표로 보기", 상품을 눌러 보세요. 상품, 거래처, 값은 모두 예시입니다.</p>
 <div class="bm-state"><b>화면 상태</b><button type="button" data-login="0" aria-pressed="false">로그인 전</button><button type="button" data-login="1" aria-pressed="true">로그인 후 (거래처 A)</button></div>
 <div class="sizes" data-for="b2b"><b>화면 크기 미리보기</b><button type="button" data-w="" aria-pressed="true">PC</button><button type="button" data-w="768px" aria-pressed="false">태블릿 768</button><button type="button" data-w="390px" aria-pressed="false">휴대폰 390</button></div>
+<div class="trends"><b>트렌드디자인 샘플</b><button type="button" data-trend="" aria-pressed="true">기본 가안</button><button type="button" data-trend="base" aria-pressed="false">베이스</button><button type="button" data-trend="3d" aria-pressed="false">3D</button><button type="button" data-trend="bento" aria-pressed="false">벤토</button><button type="button" data-trend="bigtype" aria-pressed="false">큰 글씨</button><button type="button" data-trend="brutal" aria-pressed="false">브루탈</button><button type="button" data-trend="dark" aria-pressed="false">다크 그레인</button><button type="button" data-trend="doodle" aria-pressed="false">손그림</button><button type="button" data-trend="glass" aria-pressed="false">글래스</button><button type="button" data-trend="gradient" aria-pressed="false">그라데이션</button><button type="button" data-trend="micro" aria-pressed="false">마이크로</button><button type="button" data-trend="minimal" aria-pressed="false">미니멀</button><button type="button" data-trend="mobile" aria-pressed="false">모바일 퍼스트</button><button type="button" data-trend="organic" aria-pressed="false">유기적</button><button type="button" data-trend="personal" aria-pressed="false">개인화</button><button type="button" data-trend="scroll" aria-pressed="false">스크롤</button></div>
 <div class="view" data-part="b2b">
 <div class="bm-scroll"><div class="bm" id="bm">
  <header class="bm-top"><b class="bm-logo">아비스인터내셔널 <em>B2B</em></b><span class="bm-search">상품명 검색</span><span class="bm-user" id="bm-user"></span><span class="bm-link">어드민</span></header>
@@ -155,7 +234,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{b
   <div class="bm-info"><p class="bm-h">상품 정보</p><div class="bm-imgs" id="bm-imgs"></div><button type="button" class="bm-more" id="bm-more">상품정보 더보기 ⌄</button></div>
 </div></section></div>
 </div>
-<aside class="why"><b>이렇게 한 이유</b><ul><li><b>화면 순서:</b> 주력 상품 배너 → 분류 → 목록 순서이고, 상세는 상품을 눌렀을 때만 열립니다.</li><li><b>큰 배너:</b> 도매꾹처럼 지금 밀고 있는 주력 상품(아비스 주물냄비)을 크게 알립니다.</li><li><b>상세를 따로 분리:</b> 목록이 짧고 깔끔해지고, 어디부터 상세인지 분명합니다.</li><li><b>모아 보기가 기본:</b> 사진으로 상품을 빨리 훑고 "상품이 많다"는 인상을 줍니다.</li><li><b>표로 보기:</b> 거래처 MD는 제안 자료를 엑셀로 받아 표에 익숙합니다. 단가와 수량을 나란히 비교합니다.</li><li><b>로그인 전과 후:</b> 로그인 전에는 B2C 판매가를, 로그인하면 그 거래처의 단가를 보여줍니다. 실제 사이트에서는 서버가 거래처 단가를 로그인한 곳에만 보내야 합니다.</li><li><b>수량과 박스 정보:</b> B2C와 달리 B2B는 최소 주문, 박스 입수량, 박스 규격이 중요합니다.</li><li><b>공급가 · 부가세 · 합계:</b> 최소 주문 수량으로 주문할 때 실제로 드는 금액을 바로 알 수 있게 했습니다. 부가세 별도 표시는 제안 사항입니다.</li><li><b>택배비:</b> 단가와 따로 입력하고 "포함 · 별도"를 가격 옆에 적습니다.</li><li><b>상품 정보 이미지:</b> 기존 판매 페이지처럼 브랜드 소개와 상품 설명을 이미지로 보여줍니다. 길어서 처음에는 접어두고 "더보기"로 펼칩니다. 어드민의 상품 이미지 등록 기능으로 올립니다.</li><li><b>분류 색:</b> 주방용품은 초록, 침구·생활은 파랑이고, 누르는 버튼은 초록입니다.</li><li><b>컬러 냄비가 없는 이유:</b> 어드민에서 "숨김"으로 해둔 상품이라 거래처 화면에는 나오지 않습니다.</li><li><b>태블릿:</b> 카드를 3개씩 놓고, 표는 분류와 박스 입수 칸을 줄였습니다.</li><li><b>휴대폰:</b> 배너는 사진 아래에 글을 두고, 카드는 2개씩, 표는 상품별 카드 모양으로 바꿨습니다. 상세는 한 줄로 쌓고 버튼을 크게 했습니다.</li></ul></aside>
+<aside class="why"><b>이렇게 한 이유</b><ul><li><b>화면 순서:</b> 주력 상품 배너 → 분류 → 목록 순서이고, 상세는 상품을 눌렀을 때만 열립니다.</li><li><b>큰 배너:</b> 도매꾹처럼 지금 밀고 있는 주력 상품(아비스 주물냄비)을 크게 알립니다.</li><li><b>상세를 따로 분리:</b> 목록이 짧고 깔끔해지고, 어디부터 상세인지 분명합니다.</li><li><b>모아 보기가 기본:</b> 사진으로 상품을 빨리 훑고 "상품이 많다"는 인상을 줍니다.</li><li><b>표로 보기:</b> 거래처 MD는 제안 자료를 엑셀로 받아 표에 익숙합니다. 단가와 수량을 나란히 비교합니다.</li><li><b>로그인 전과 후:</b> 로그인 전에는 B2C 판매가를, 로그인하면 협의한 상품은 협의 단가를, 협의 전 상품은 기준 단가와 "협의 필요"를 보여줍니다. 합계는 협의가 끝난 상품만 계산합니다. 실제 사이트에서는 서버가 거래처 단가를 로그인한 곳에만 보내야 합니다.</li><li><b>수량과 박스 정보:</b> B2C와 달리 B2B는 최소 주문, 박스 입수량, 박스 규격이 중요합니다.</li><li><b>공급가 · 부가세 · 합계:</b> 최소 주문 수량으로 주문할 때 실제로 드는 금액을 바로 알 수 있게 했습니다. 부가세 별도 표시는 제안 사항입니다.</li><li><b>택배비:</b> 단가와 따로 입력하고 "포함 · 별도"를 가격 옆에 적습니다.</li><li><b>상품 정보 이미지:</b> 기존 판매 페이지처럼 브랜드 소개와 상품 설명을 이미지로 보여줍니다. 길어서 처음에는 접어두고 "더보기"로 펼칩니다. 어드민의 상품 이미지 등록 기능으로 올립니다.</li><li><b>분류 색:</b> 주방용품은 초록, 침구·생활은 파랑이고, 누르는 버튼은 초록입니다.</li><li><b>컬러 냄비가 없는 이유:</b> 어드민에서 "숨김"으로 해둔 상품이라 거래처 화면에는 나오지 않습니다.</li><li><b>태블릿:</b> 카드를 3개씩 놓고, 표는 분류와 박스 입수 칸을 줄였습니다.</li><li><b>휴대폰:</b> 배너는 사진 아래에 글을 두고, 카드는 2개씩, 표는 상품별 카드 모양으로 바꿨습니다. 상세는 한 줄로 쌓고 버튼을 크게 했습니다.</li></ul></aside>
 <div class="part" id="admin"><b>어드민</b><span>담당자가 관리하는 화면</span></div>
 <h2>7. 어드민 참고 사이트</h2>
 <div class="box"><h3><a href="https://dribbble.com/shots/28004735-Marketing-Analytics-Campaign-Performance-Dashboard">Marketing Analytics Dashboard (Outcrowd)</a></h3>
@@ -194,7 +273,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{b
 <h2>9. 기능 정리</h2>
 <p class="small"><span class="fk k0">필수</span> 먼저 만듦 · <span class="fk k2">나중</span> 추후 코딩. 장바구니와 결제는 계획에 없습니다.</p>
 <h3>B2B 사이트 (거래처)</h3>
-<div class="box"><table class="fn"><tr><th>묶음</th><th>기능</th><th>구분</th></tr><tr><td><b>상품 보기</b></td><td><ul><li>상품 목록: 노출 중인 상품만 보기</li><li>모아 보기 / 표로 보기 전환</li><li>분류 보기: 주방용품, 침구·생활</li><li>상품 상세: 상품을 누르면 열리고 닫기</li><li>상세 이미지와 "상품정보 더보기"</li><li>규격·재질, 박스 입수량, 박스 규격·무게, 최소 주문 수량</li><li>남은 수량(재고) 표시</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>주력 상품 알리기</b></td><td><ul><li>큰 상품 배너와 넘기기 버튼</li><li>배너에서 상세 보기</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>가격</b></td><td><ul><li>로그인 전: B2C 판매가</li><li>로그인 후: 거래처별 단가</li><li>공급가, 부가세, 합계 계산</li><li>택배비 포함 / 별도 표시</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>로그인과 개인화</b></td><td><ul><li>거래처 로그인 (Clerk 가안, 후보: MyIAM)</li><li>내 페이지: 인사 문구, 최근 본 상품, 관심 상품, 내 질문</li><li>어드민 링크</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>문의와 질문</b></td><td><ul><li>전화·이메일 문의</li><li>상품에 질문 남기기, 답변 보기</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>화면 크기</b></td><td><ul><li>PC, 태블릿, 휴대폰에 맞는 배치</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>회원 관리</b></td><td><ul><li>회원가입 신청, 정보 수정, 탈퇴</li><li>비밀댓글(작성자와 담당자만 보기)</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>편의 기능</b></td><td><ul><li>상품 검색, 가격순·신상품순 정렬</li><li>표를 엑셀로 받기</li><li>상품 제안서 인쇄·PDF 저장</li><li>수량을 넣으면 박스 수와 합계 계산</li><li>품절·재입고·신상품 표시와 알림</li><li>공지사항</li></ul></td><td><span class="fk k2">나중</span></td></tr></table></div>
+<div class="box"><table class="fn"><tr><th>묶음</th><th>기능</th><th>구분</th></tr><tr><td><b>상품 보기</b></td><td><ul><li>상품 목록: 노출 중인 상품만 보기</li><li>모아 보기 / 표로 보기 전환</li><li>분류 보기: 주방용품, 침구·생활</li><li>상품 상세: 상품을 누르면 열리고 닫기</li><li>상세 이미지와 "상품정보 더보기"</li><li>규격·재질, 박스 입수량, 박스 규격·무게, 최소 주문 수량</li><li>남은 수량(재고) 표시</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>주력 상품 알리기</b></td><td><ul><li>큰 상품 배너와 넘기기 버튼</li><li>배너에서 상세 보기</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>가격</b></td><td><ul><li>로그인 전: B2C 판매가</li><li>로그인 후: 협의 전 "기준 단가 · 협의 필요", 협의 후 "협의 단가 · 적용일"</li><li>공급가, 부가세, 합계 계산</li><li>택배비 포함 / 별도 표시</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>로그인과 개인화</b></td><td><ul><li>거래처 로그인 (Clerk 가안, 후보: MyIAM)</li><li>내 페이지: 인사 문구, 최근 본 상품, 관심 상품, 내 질문</li><li>어드민 링크</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>문의와 질문</b></td><td><ul><li>전화·이메일 문의</li><li>상품에 질문 남기기, 답변 보기</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>화면 크기</b></td><td><ul><li>PC, 태블릿, 휴대폰에 맞는 배치</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>회원 관리</b></td><td><ul><li>회원가입 신청, 정보 수정, 탈퇴</li><li>비밀댓글(작성자와 담당자만 보기)</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>편의 기능</b></td><td><ul><li>상품 검색, 가격순·신상품순 정렬</li><li>표를 엑셀로 받기</li><li>상품 제안서 인쇄·PDF 저장</li><li>수량을 넣으면 박스 수와 합계 계산</li><li>품절·재입고·신상품 표시와 알림</li><li>공지사항</li></ul></td><td><span class="fk k2">나중</span></td></tr></table></div>
 <h3>어드민 (담당자)</h3>
 <div class="box"><table class="fn"><tr><th>묶음</th><th>기능</th><th>구분</th></tr><tr><td><b>계정 관리</b></td><td><ul><li>담당자 로그인</li><li>거래처 계정 만들기, 수정, 사용 중지</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>상품 관리</b></td><td><ul><li>상품 등록, 수정, 삭제 (지우지 않고 use_yn, del_date로 표시)</li><li>대표 사진과 상세 이미지 등록</li><li>노출 / 숨김</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>창고·재고·가격</b></td><td><ul><li>창고 2곳 이상 등록, 창고별 수량과 단가</li><li>거래처별 단가, 택배비</li><li>가격변동 그래프</li><li>모든 수정 내용 기록(변경 이력)</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>질문 답변</b></td><td><ul><li>답변 대기 목록, 답변 달기</li></ul></td><td><span class="fk k0">필수</span></td></tr><tr><td><b>대시보드</b></td><td><ul><li>일별 주문 수량, 많이 주문된 상품</li><li>출고 대기, 재고 부족(남은 일수), 오늘 챙길 일</li><li>거래처별 주문 현황</li><li>※ 아래 "주문·출고"를 만들어야 숫자가 나옵니다</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>주문·출고</b></td><td><ul><li>전화·이메일로 받은 주문 입력</li><li>출고 상태 관리</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>배너 관리</b></td><td><ul><li>배너 사진, 문구, 순서, 보이는 기간 정하기</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>정산</b></td><td><ul><li>거래처별 월 합계, 부가세</li><li>입금 확인, 미수금, 세금계산서</li></ul></td><td><span class="fk k2">나중</span></td></tr><tr><td><b>편의 기능</b></td><td><ul><li>상품을 엑셀로 한 번에 등록·내려받기</li><li>재고 부족·새 질문 알림</li><li>담당자별 권한 나누기</li></ul></td><td><span class="fk k2">나중</span></td></tr></table></div>
 <h3>함께 (연동과 보안)</h3>
@@ -213,8 +292,8 @@ var P=[
  {id:'casserole',n:'주물 냄비',c:'주방용품',base:32000,b2c:99000,a:30000,ship:false,min:16,box:8,carton:'48×36×32cm · 18kg',spec:'18cm · 무쇠 주물',stock:210},
  {id:'frypan-set',n:'팬 3종',c:'주방용품',base:27000,b2c:39000,a:25500,ship:false,min:12,box:6,carton:'62×34×30cm · 14kg',spec:'24·26·30cm · 철',stock:300},
  {id:'wearable-blanket',n:'패딩 담요',c:'침구·생활',base:19800,b2c:29000,a:18500,ship:true,min:40,box:20,carton:'60×45×50cm · 13kg',spec:'프리사이즈 · 폴리에스터',stock:720},
- {id:'xmas-blanket',n:'겨울 담요',c:'침구·생활',base:14500,b2c:22000,a:13600,ship:true,min:40,box:20,carton:'55×40×45cm · 12kg',spec:'150×200cm · 폴리에스터',stock:500},
- {id:'rolling-bag',n:'폴딩 가방',c:'침구·생활',base:22000,b2c:32000,a:20800,ship:false,min:20,box:10,carton:'58×40×45cm · 11kg',spec:'35×30×40cm · 원단',stock:240}
+ {id:'xmas-blanket',n:'겨울 담요',c:'침구·생활',base:14500,b2c:22000,a:null,ship:true,min:40,box:20,carton:'55×40×45cm · 12kg',spec:'150×200cm · 폴리에스터',stock:500},
+ {id:'rolling-bag',n:'폴딩 가방',c:'침구·생활',base:22000,b2c:32000,a:null,ship:false,min:20,box:10,carton:'58×40×45cm · 11kg',spec:'35×30×40cm · 원단',stock:240}
 ];
 var login=true,cat='전체',view='grid',sel=null,open=false,shown='',slide=0;
 // 상품별 상세 이미지 (실제 사이트에서는 어드민에서 올림)
@@ -223,22 +302,23 @@ var $=function(i){return document.getElementById(i);},won=function(v){return v.t
 var img=function(p){return '<img src="../test02/images/'+p.id+'.jpg" alt="'+p.n+'">';};
 var ship=function(p){return p.ship?'택배비 포함':'택배비 별도 3,000원';};
 var tag=function(p){return '<span class="cat" style="color:'+(p.c==='주방용품'?'#1F6B4A;background:#E5F1EB':'#1E4FA3;background:#E6EDF8')+'">'+p.c+'</span>';};
-var price=function(p){return login?'<span class="bm-price">'+won(p.a)+'</span>':'<span class="bm-price b2c">'+won(p.b2c)+'</span> <span class="bm-lock">B2C 판매가</span>';};
+var WAIT='<span class="bm-wait">협의 필요</span>';
+var price=function(p){return login?(p.a?'<span class="bm-price"><small>협의 단가</small> '+won(p.a)+'</span>':'<span class="bm-price wait"><small>기준 단가</small> '+won(p.base)+'</span> '+WAIT):'<span class="bm-price b2c">'+won(p.b2c)+'</span> <span class="bm-lock">B2C 판매가</span>';};
 function draw(){
  var list=P.filter(function(p){return cat==='전체'||p.c===cat;});
  if(sel&&!list.some(function(p){return p.id===sel;}))sel=null;
  $('bm-user').innerHTML=login?'<b>거래처 A</b> 님':'<b>로그인</b>';
  $('bm-hello').innerHTML=login?'<b>거래처 A 님, 안녕하세요.</b><span>최근 본 상품 3개 · 관심 상품 2개 · 답변 온 질문 1건</span>':'<b>거래처 전용 단가는 로그인 후 보입니다.</b><span>계정은 담당자가 만들어 드립니다.</span>';
- document.querySelectorAll('.bm-fp').forEach(function(e){var p=P.find(function(x){return x.id===e.dataset.id;});e.textContent=login?'거래처 단가 '+won(p.a):'판매가 '+won(p.b2c);});
+ document.querySelectorAll('.bm-fp').forEach(function(e){var p=P.find(function(x){return x.id===e.dataset.id;});e.textContent=login?(p.a?'협의 단가 '+won(p.a):'기준 단가 '+won(p.base)+' · 협의 필요'):'판매가 '+won(p.b2c);});
  $('bm-grid').innerHTML=list.map(function(p){return '<button type="button" class="bm-card'+(p.id===sel?' sel':'')+'" data-id="'+p.id+'">'+img(p)+tag(p)+'<b>'+p.n+'</b>'+price(p)+'<small>'+ship(p)+'</small><small>최소 '+p.min+'개 · 박스당 '+p.box+'개</small></button>';}).join('');
- $('bm-table').innerHTML='<tr><th>사진</th><th>상품명</th><th>분류</th><th class="r">'+(login?'거래처 단가':'B2C 판매가')+'</th><th>택배비</th><th class="r">박스 입수</th><th class="r">최소 주문</th><th class="r">재고</th></tr>'+list.map(function(p){return '<tr data-id="'+p.id+'"'+(p.id===sel?' class="sel"':'')+'><td>'+img(p)+'</td><td>'+p.n+'</td><td>'+tag(p)+'</td><td class="r">'+(login?'<b>'+won(p.a)+'</b>':won(p.b2c))+'</td><td data-l="택배비 ">'+(p.ship?'포함':'별도')+'</td><td class="r" data-l="박스 ">'+p.box+'</td><td class="r" data-l="최소 ">'+p.min+'</td><td class="r" data-l="재고 ">'+p.stock+'</td></tr>';}).join('');
+ $('bm-table').innerHTML='<tr><th>사진</th><th>상품명</th><th>분류</th><th class="r">'+(login?'단가':'B2C 판매가')+'</th><th>택배비</th><th class="r">박스 입수</th><th class="r">최소 주문</th><th class="r">재고</th></tr>'+list.map(function(p){return '<tr data-id="'+p.id+'"'+(p.id===sel?' class="sel"':'')+'><td>'+img(p)+'</td><td>'+p.n+'</td><td>'+tag(p)+'</td><td class="r">'+(login?(p.a?'<b>'+won(p.a)+'</b>':'<span class="bm-price wait"><small>기준</small> '+won(p.base)+'</span> '+WAIT):won(p.b2c))+'</td><td data-l="택배비 ">'+(p.ship?'포함':'별도')+'</td><td class="r" data-l="박스 ">'+p.box+'</td><td class="r" data-l="최소 ">'+p.min+'</td><td class="r" data-l="재고 ">'+p.stock+'</td></tr>';}).join('');
  $('bm-grid').hidden=view!=='grid';$('bm-table').hidden=view!=='table';
  $('bm-panel').hidden=!sel;
  if(!sel){shown='';return;}
  var p=P.find(function(x){return x.id===sel;}),sup=p.a*p.min,vat=Math.round(sup*0.1);
- $('bm-detail').innerHTML=img(p)+'<div>'+tag(p)+'<h3>'+p.n+'</h3>'+price(p)+' <small>'+(login?'부가세 별도 · ':'')+ship(p)+'</small><table><tr><th>규격 · 재질</th><td>'+p.spec+'</td></tr><tr><th>박스 입수량</th><td>'+p.box+'개</td></tr><tr><th>박스 규격 · 무게</th><td>'+p.carton+'</td></tr><tr><th>최소 주문 수량</th><td>'+p.min+'개</td></tr><tr><th>남은 수량</th><td>'+p.stock+'개</td></tr></table>'
-  +(login?'<div class="bm-sum"><div><span>공급가 (최소 '+p.min+'개)</span><span>'+won(sup)+'</span></div><div><span>부가세 10%</span><span>'+won(vat)+'</span></div>'+(p.ship?'':'<div><span>택배비</span><span>3,000원</span></div>')+'<div><span>합계</span><span>'+won(sup+vat+(p.ship?0:3000))+'</span></div></div>':'<div class="bm-sum">로그인하면 거래처 단가와 합계 금액이 보입니다.</div>')
-  +'<div class="bm-acts"><span class="main">전화 · 이메일 문의</span><span>질문 남기기</span><span>관심 상품 담기</span></div></div>';
+ $('bm-detail').innerHTML=img(p)+'<div>'+tag(p)+'<h3>'+p.n+'</h3>'+price(p)+' <small>'+(login?(p.a?'적용일 2026-12-01 · ':'수량에 따라 달라질 수 있어요 · ')+'부가세 별도 · ':'')+ship(p)+'</small><table><tr><th>규격 · 재질</th><td>'+p.spec+'</td></tr><tr><th>박스 입수량</th><td>'+p.box+'개</td></tr><tr><th>박스 규격 · 무게</th><td>'+p.carton+'</td></tr><tr><th>최소 주문 수량</th><td>'+p.min+'개</td></tr><tr><th>남은 수량</th><td>'+p.stock+'개</td></tr></table>'
+  +(login&&p.a?'<div class="bm-sum"><div><span>공급가 (최소 '+p.min+'개)</span><span>'+won(sup)+'</span></div><div><span>부가세 10%</span><span>'+won(vat)+'</span></div>'+(p.ship?'':'<div><span>택배비</span><span>3,000원</span></div>')+'<div><span>합계</span><span>'+won(sup+vat+(p.ship?0:3000))+'</span></div></div>':'<div class="bm-sum">'+(login?'단가 협의가 끝나면 합계 금액이 보입니다.':'로그인하면 거래처 단가와 합계 금액이 보입니다.')+'</div>')
+  +'<div class="bm-acts"><span class="main">'+(login&&!p.a?'단가 협의 문의':'전화 · 이메일 문의')+'</span><span>질문 남기기</span><span>관심 상품 담기</span></div></div>';
  if(shown!==p.id){shown=p.id;open=false;
   $('bm-imgs').innerHTML=DETAIL[p.id]?DETAIL[p.id].map(function(f){return '<img src="'+f+'" alt="'+p.n+' 상세 설명">';}).join(''):'<p class="bm-empty">'+p.n+' 상세 이미지는 어드민에서 등록하면 여기에 보입니다.</p>';}
  $('bm-imgs').className='bm-imgs'+(DETAIL[p.id]&&!open?' fold':'');
@@ -258,6 +338,18 @@ document.querySelector('main').addEventListener('click',function(e){
 $('bm-close').onclick=function(){sel=null;draw();$('bm').scrollIntoView({behavior:'smooth'});};
 document.querySelectorAll('[data-slide]').forEach(function(b){b.onclick=function(){var all=document.querySelectorAll('.bn-slide');slide=(slide+Number(b.dataset.slide)+all.length)%all.length;all.forEach(function(e,i){e.classList.toggle('bn-on',i===slide);});$('bn-count').textContent=(slide+1)+' / '+all.length;};});
 draw();
+})();
+// 트렌드 디자인 샘플 버튼
+(function(){
+ var view=document.querySelector('.view[data-part="b2b"]'),grid=document.getElementById('bm-grid');
+ var seen=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');seen.unobserve(x.target);}});});
+ var watch=function(){if(view.dataset.t==='scroll')grid.querySelectorAll('.bm-card').forEach(function(c){seen.observe(c);});};
+ new MutationObserver(watch).observe(grid,{childList:true});
+ document.querySelectorAll('[data-trend]').forEach(function(b){b.onclick=function(){
+  if(b.dataset.trend)view.dataset.t=b.dataset.trend;else delete view.dataset.t;
+  document.querySelectorAll('[data-trend]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+  grid.querySelectorAll('.bm-card').forEach(function(c){c.classList.remove('in');});watch();
+ };});
 })();
 </script>
 </body></html>
